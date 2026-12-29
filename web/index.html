@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>devtasks</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f5bd3'/><path d='M8 17l5 5 11-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">✓</span> devtasks <span id="dev" class="muted"></span></div>
+  <nav id="nav">
+    <a href="#/dashboard">Dashboard</a>
+    <a href="#/days">Days</a>
+    <a href="#/tasks">Tasks</a>
+    <a href="#/open">Open items</a>
+    <a href="#/reports">Reports</a>
+    <a href="#/settings">Settings</a>
+  </nav>
+  <div class="actions">
+    <span id="syncState" class="muted small"></span>
+    <button id="syncBtn" class="primary" title="Update tasks from today's commits and chats">⟳ Sync now</button>
+    <button id="themeBtn" class="ghost" title="Light / dark">◐</button>
+  </div>
+</header>
+<main id="app"><p class="muted">Loading…</p></main>
+
+<dialog id="taskDlg">
+  <form method="dialog" id="taskForm">
+    <h3 id="taskDlgTitle">Task</h3>
+    <div class="grid2">
+      <label>Date<input type="date" name="day" required></label>
+      <label>Project<input name="project" list="projList" required></label>
+      <label>Module<input name="module" placeholder="e.g. checkout"></label>
+      <label>Category<select name="category"></select></label>
+      <label>Status<select name="status"></select></label>
+      <label>Hours<input type="number" step="0.25" min="0" name="hours" placeholder="optional"></label>
+    </div>
+    <label>Task<input name="task" required maxlength="200"></label>
+    <label>Details<textarea name="details" rows="3"></textarea></label>
+    <label>References<input name="refs" placeholder="PR #123, commit abc1234"></label>
+    <div class="row end">
+      <button value="cancel" class="ghost" formnovalidate>Cancel</button>
+      <button value="save" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+<datalist id="projList"></datalist>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
